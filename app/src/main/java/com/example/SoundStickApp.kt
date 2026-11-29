@@ -170,6 +170,28 @@ fun SoundStickApp(
         )
     }
 
+    val saveSoundStickerToGallery: (StickerEntity) -> Unit = { sticker ->
+        scope.launch {
+            val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                com.example.media.GallerySaver.saveVideoToGallery(
+                    context = context,
+                    source = java.io.File(sticker.soundVideoPath),
+                    displayName = "SoundStick_${sticker.id}.mp4"
+                )
+            }
+            snackbarHostState.showSnackbar(
+                message = result.fold(
+                    onSuccess = {
+                        "Saved to Gallery (Movies/SoundStick). In WhatsApp: Create sticker → " +
+                            "pick this video → keep the original audio."
+                    },
+                    onFailure = { it.message ?: "Couldn't save the video to the gallery." }
+                ),
+                duration = androidx.compose.material3.SnackbarDuration.Long
+            )
+        }
+    }
+
     val shareAnimatedWebp: (StickerEntity) -> Unit = { sticker ->
         WhatsAppShareHelper.createShareAnimatedWebpIntent(context, sticker).fold(
             onSuccess = { intent ->
@@ -387,6 +409,7 @@ fun SoundStickApp(
                             },
                             onShareSoundStickerWithAudio = shareSoundStickerMp4,
                             onShareAnimatedWebp = shareAnimatedWebp,
+                            onSaveToGallery = saveSoundStickerToGallery,
                             onMoveToPack = { stickerId, targetPackId ->
                                 viewModel.moveStickerToPack(stickerId, targetPackId)
                                 scope.launch {

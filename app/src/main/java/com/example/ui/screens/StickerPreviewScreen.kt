@@ -29,6 +29,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Animation
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -94,6 +95,7 @@ fun StickerPreviewScreen(
     onAddToWhatsAppClick: (String) -> Unit,
     onShareSoundStickerWithAudio: (StickerEntity) -> Unit,
     onShareAnimatedWebp: (StickerEntity) -> Unit,
+    onSaveToGallery: (StickerEntity) -> Unit,
     onMoveToPack: (String, String) -> Unit,
     onDeleteSticker: (String) -> Unit
 ) {
@@ -306,6 +308,29 @@ fun StickerPreviewScreen(
                             } else {
                                 "Share Video Clip (MP4)"
                             },
+                            style = MaterialTheme.typography.labelLarge,
+                            color = EmeraldBright
+                        )
+                    }
+
+                    OutlinedButton(
+                        onClick = { onSaveToGallery(sticker) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp)
+                            .testTag("preview_save_to_gallery_button"),
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.dp, EmeraldPrimary)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Download,
+                            contentDescription = null,
+                            tint = EmeraldBright,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Save For WhatsApp Sound Sticker",
                             style = MaterialTheme.typography.labelLarge,
                             color = EmeraldBright
                         )
