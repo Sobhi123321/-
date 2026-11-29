@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">SoundStick</string>
+    <string name="nav_home">Studio</string>
+    <string name="nav_import">Import</string>
+    <string name="nav_packs">My Packs</string>
+    <string name="nav_export">Export</string>
+
+    <string name="cta_add_to_whatsapp">ADD TO WHATSAPP</string>
+    <string name="cta_share_sound_sticker">Share Sound Sticker (With Audio)</string>
+    <string name="cta_import_video">Import Video from Gallery</string>
+    <string name="cta_open_editor">Open Trimming Editor</string>
+    <string name="cta_create_sound_sticker">Create Sound Sticker</string>
+
+    <string name="compat_banner_title">Honest WhatsApp Compatibility</string>
+    <string name="compat_banner_body">SoundStick preserves your original video audio in 512×512 MP4 sound stickers. WhatsApp\'s official third-party sticker pack API only supports silent Animated WebP packs—audio is never stripped without your consent.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "SoundStick",
+  "description": "Video sound sticker maker for WhatsApp with frame-accurate trimming, original audio preservation, animated WebP pack export, and honest WhatsApp integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
