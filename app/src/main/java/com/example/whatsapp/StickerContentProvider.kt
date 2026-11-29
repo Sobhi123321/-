@@ -165,13 +165,15 @@ class StickerContentProvider : ContentProvider() {
         val cursor = MatrixCursor(
             arrayOf(
                 WhatsAppConstants.STICKER_FILE_NAME_IN_QUERY,
-                WhatsAppConstants.STICKER_FILE_EMOJI_IN_QUERY
+                WhatsAppConstants.STICKER_FILE_EMOJI_IN_QUERY,
+                WhatsAppConstants.STICKER_FILE_ACCESSIBILITY_TEXT_IN_QUERY
             )
         )
         for (sticker in stickers) {
             cursor.newRow().apply {
                 add(sticker.animatedWebpFileName)
                 add(sticker.emojis)
+                add("") // accessibility text (optional)
             }
         }
         context?.contentResolver?.let { cursor.setNotificationUri(it, uri) }

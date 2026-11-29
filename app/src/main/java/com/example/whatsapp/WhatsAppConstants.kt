@@ -37,7 +37,10 @@ object WhatsAppConstants {
     const val ANIMATED_STICKER_PACK = "animated_sticker_pack"
 
     const val STICKER_FILE_NAME_IN_QUERY = "sticker_file_name"
-    const val STICKER_FILE_EMOJI_IN_QUERY = "sticker_file_emoji"
+    // Official column names from WhatsApp's sample StickerContentProvider:
+    // "sticker_emoji" (NOT "sticker_file_emoji") and "sticker_accessibility_text".
+    const val STICKER_FILE_EMOJI_IN_QUERY = "sticker_emoji"
+    const val STICKER_FILE_ACCESSIBILITY_TEXT_IN_QUERY = "sticker_accessibility_text"
 
     // ContentProvider URI paths
     const val METADATA = "metadata"
