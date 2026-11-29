@@ -179,15 +179,38 @@ fun SoundStickApp(
                     displayName = "SoundStick_${sticker.id}.mp4"
                 )
             }
-            snackbarHostState.showSnackbar(
-                message = result.fold(
-                    onSuccess = {
-                        "Saved to Gallery (Movies/SoundStick). In WhatsApp: Create sticker → " +
-                            "pick this video → keep the original audio."
-                    },
-                    onFailure = { it.message ?: "Couldn't save the video to the gallery." }
-                ),
-                duration = androidx.compose.material3.SnackbarDuration.Long
+            result.fold(
+                onSuccess = {
+                    val whatsappPackage = when {
+                        viewModel.validator.isPackageInstalled(WhatsAppConstants.CONSUMER_WHATSAPP_PACKAGE) ->
+                            WhatsAppConstants.CONSUMER_WHATSAPP_PACKAGE
+                        viewModel.validator.isPackageInstalled(WhatsAppConstants.SMB_WHATSAPP_PACKAGE) ->
+                            WhatsAppConstants.SMB_WHATSAPP_PACKAGE
+                        else -> null
+                    }
+                    val launchIntent = whatsappPackage?.let {
+                        context.packageManager.getLaunchIntentForPackage(it)
+                    }
+                    if (launchIntent != null) {
+                        android.widget.Toast.makeText(
+                            context,
+                            "Saved. In WhatsApp: sticker panel → Create sticker → pick the newest video → keep original audio.",
+                            android.widget.Toast.LENGTH_LONG
+                        ).show()
+                        runCatching { context.startActivity(launchIntent) }
+                    } else {
+                        snackbarHostState.showSnackbar(
+                            message = "Saved to Gallery (Movies/SoundStick), but WhatsApp wasn't found to open.",
+                            duration = androidx.compose.material3.SnackbarDuration.Long
+                        )
+                    }
+                },
+                onFailure = {
+                    snackbarHostState.showSnackbar(
+                        message = it.message ?: "Couldn't save the video to the gallery.",
+                        duration = androidx.compose.material3.SnackbarDuration.Long
+                    )
+                }
             )
         }
     }

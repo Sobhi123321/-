@@ -330,7 +330,7 @@ fun StickerPreviewScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Save For WhatsApp Sound Sticker",
+                            text = "Save & Open WhatsApp (Sound Sticker)",
                             style = MaterialTheme.typography.labelLarge,
                             color = EmeraldBright
                         )
