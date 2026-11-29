@@ -75,8 +75,10 @@ class StickerContentProvider : ContentProvider() {
         val assetFile = storage.resolvePackAsset(packId, fileName)
             ?: throw FileNotFoundException("Sticker asset not found: $packId/$fileName")
 
+        // WhatsApp needs the real file length (like the official sample, which serves assets
+        // with a known length) to check file-size limits; UNKNOWN_LENGTH can make it reject the pack.
         val pfd = ParcelFileDescriptor.open(assetFile, ParcelFileDescriptor.MODE_READ_ONLY)
-        return AssetFileDescriptor(pfd, 0, AssetFileDescriptor.UNKNOWN_LENGTH)
+        return AssetFileDescriptor(pfd, 0, assetFile.length())
     }
 
     override fun getType(uri: Uri): String {
