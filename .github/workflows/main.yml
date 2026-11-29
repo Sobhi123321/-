@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -40,3 +42,14 @@ jobs:
         with:
           name: SoundStick-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      # Publish the APK as a GitHub Release so it can be downloaded straight from a phone.
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk SoundStick.apk
+          gh release create "build-${{ github.run_number }}" SoundStick.apk \
+            --title "SoundStick build ${{ github.run_number }}" \
+            --notes "Debug APK built from ${{ github.sha }}" \
+            --latest
